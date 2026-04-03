@@ -1,5 +1,8 @@
 <Solution>
+  <Project Path="One-Tap-App/One-Tap-App.csproj" />
   <Project Path="OneTapApp.AppHost/OneTapApp.AppHost.csproj" />
   <Project Path="OneTapApp.ServiceDefaults/OneTapApp.ServiceDefaults.csproj" />
-  <Project Path="OneTapApp/OneTapApp.csproj" />
+  <Project Path="OneTapApp/OneTapApp.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

@@ -3,6 +3,6 @@
   <Project Path="OneTapApp.AppHost/OneTapApp.AppHost.csproj" />
   <Project Path="OneTapApp.ServiceDefaults/OneTapApp.ServiceDefaults.csproj" />
   <Project Path="OneTapApp/OneTapApp.csproj">
-    <Deploy Solution="Debug|*" />
+    <Build Solution="Debug|*" Project="false" />
   </Project>
 </Solution>

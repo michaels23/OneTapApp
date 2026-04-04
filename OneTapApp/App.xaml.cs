@@ -2,13 +2,17 @@
 
 public partial class App : Application
 {
-	public App()
+	readonly MainPage _mainPage;
+
+	// MainPage is provided by DI
+	public App(MainPage mainPage)
 	{
+		_mainPage = mainPage;
 		InitializeComponent();
 	}
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(new MainPage()) { Title = "OneTapApp" };
+		return new Window(_mainPage) { Title = "OneTapApp" };
 	}
 }

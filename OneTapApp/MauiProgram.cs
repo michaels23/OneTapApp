@@ -50,9 +50,12 @@ public static class MauiProgram
 		// Outbox persistence and background processor
 
 		var dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "onetapapp_outbox.db");
-		builder.Services.AddDbContext<OutboxDbContext>(opts => opts.UseSqlite($"Data Source={dbPath}"));
+        builder.Services.AddDbContext<OutboxDbContext>(opts => opts.UseSqlite($"Data Source={dbPath}"));
 		builder.Services.AddSingleton<OutboxStore>();
 		builder.Services.AddHostedService<OutboxProcessor>();
+
+		// Labels service for configurable labels (backed by OutboxDbContext)
+		builder.Services.AddSingleton<ILabelsService, LabelsService>();
 
 #if DEBUG
 		builder.Services.AddBlazorWebViewDeveloperTools();

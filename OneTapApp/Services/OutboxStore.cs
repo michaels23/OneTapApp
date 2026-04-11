@@ -9,7 +9,7 @@ public class OutboxStore
     public OutboxStore(OutboxDbContext db)
     {
         _db = db;
-        _db.Database.Migrate();
+        //_db.Database.Migrate();
     }
 
     public async Task SaveAsync(OutboxItem item)

@@ -32,8 +32,14 @@ public partial class MainPage : ContentPage
         try
         {
             await _apiService.PostAsync("/events", payload);
-            await DisplayAlert("Sent", $"Posted '{label}'", "OK");
+            await DisplayAlertAsync("Sent", $"Posted '{label}'", "OK");
         }
+
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Error", ex.Message, "OK");
+        }
+    }
 
     void RefreshButtons()
     {
@@ -121,11 +127,6 @@ public partial class MainPage : ContentPage
                 LabelsCollection.ItemsSource = _labels;
                 RefreshButtons();
             }
-        }
-    }
-        catch (Exception ex)
-        {
-            await DisplayAlert("Error", ex.Message, "OK");
         }
     }
 }

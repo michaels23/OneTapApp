@@ -20,21 +20,23 @@ public class LabelsService : ILabelsService
     {
         _db = db;
         // Ensure defaults exist when empty
-        if (!_db.Labels.Any())
-        {
-            var i = 0;
-            foreach (var d in _defaults)
-            {
-                _db.Labels.Add(new LabelEntity { Id = Guid.NewGuid(), Text = d, Ord = i++ });
-            }
-            _db.SaveChanges();
-        }
+        //if (!_db.Labels.Any())
+        //{
+        //    var i = 0;
+        //    foreach (var d in _defaults)
+        //    {
+        //        _db.Labels.Add(new LabelEntity { Id = Guid.NewGuid(), Text = d, Ord = i++ });
+        //    }
+        //    _db.SaveChanges();
+        //}
     }
 
 
     public async Task<List<LabelEntity>> GetAllAsync()
     {
-        return await _db.Labels.OrderBy(l => l.Ord).ToListAsync();
+        var labels = new List<LabelEntity>(); //await _db.Labels.OrderBy(l => l.Ord).ToListAsync();
+
+        return labels;  
     }
 
     public async Task<LabelEntity> AddLabelAsync(string label)
